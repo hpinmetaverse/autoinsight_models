@@ -151,15 +151,16 @@ def generate_summary(df, summary_stats, missing_values, corr_matrix, outliers, n
         corr_pairs = corr_matrix.unstack()
         corr_pairs = corr_pairs[
             corr_pairs.index.get_level_values(0) != corr_pairs.index.get_level_values(1)
-        ]
-        top_corr = corr_pairs.abs().sort_values(ascending=False).head(1)
+        ].dropna()
+        if not corr_pairs.empty:
+            top_corr = corr_pairs.abs().sort_values(ascending=False).head(1)
 
-        col1, col2 = top_corr.index[0]
-        corr_value = float(top_corr.iloc[0])
+            col1, col2 = top_corr.index[0]
+            corr_value = float(top_corr.iloc[0])
 
-        summary.append(
-            f"The strongest correlation is between {col1} and {col2} with a value of {corr_value:.2f}."
-        )
+            summary.append(
+                f"The strongest correlation is between {col1} and {col2} with a value of {corr_value:.2f}."
+            )
 
 
     if outliers and any(outliers.values()):
